@@ -60,7 +60,7 @@ class MainWindow(QMainWindow):
 
         self.btn_quant = QPushButton("Метод квантилей")
         self.btn_range = QPushButton("Метод диапазонов")
-        self.btn_zScore = QPushButton("z-core")
+        self.btn_zScore = QPushButton("Метод z-score")
         self.btn_if = QPushButton("Метод Isolation Forest")
         self.freeSpace = QLabel("\t")
         self.btn_save = QPushButton("Выгрузить в файл")
