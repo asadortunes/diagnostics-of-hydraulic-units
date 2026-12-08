@@ -15,6 +15,7 @@ COLUMN_LABELS = {
 def _label(col: str) -> str:
     return COLUMN_LABELS.get(col, col)
 
+
 def draw_threshold_plots(view, data: pd.DataFrame, ranges: dict = None):
     view.figure.clear()
 
@@ -48,8 +49,6 @@ def draw_threshold_plots(view, data: pd.DataFrame, ranges: dict = None):
         ax.plot(data.index, data[col], color="steelblue",
                 linewidth=0.7, label="сигнал")
 
-        # Сначала пробуем найти диапазон по русскому ключу,
-        # затем — по позиции (на случай нестандартных имён).
         pair = None
         if ranges:
             pair = ranges.get(_label(col))
@@ -124,23 +123,36 @@ def draw_boxplots(view, data: pd.DataFrame):
 
     for i, col in enumerate(signal_cols):
         ax = axes[i]
-        values = data[col].dropna().to_numpy()
+        values = data[col].dropna()
+        if len(values) == 0:
+            axes[i].set_axis_off()
+            continue
 
-        ax.boxplot(
-            values,
+        q1 = values.quantile(0.1)
+        q3 = values.quantile(0.9)
+        iqr = max(q3 - q1, 0.2)
+        lower_bound = q1 - 1.0 * iqr
+        upper_bound = q3 + 1.0 * iqr
+
+        stats = [{
+            "med": values.median(),
+            "q1": q1,
+            "q3": q3,
+            "whislo": lower_bound,
+            "whishi": upper_bound,
+            "fliers": [],
+        }]
+
+        ax.bxp(
+            stats,
             vert=True,
             patch_artist=True,
             widths=0.45,
-            showfliers=True,
-            whis=2.0,
+            showfliers=False,
             boxprops=dict(facecolor="steelblue", alpha=0.55),
             medianprops=dict(color="darkorange", linewidth=1.6),
             whiskerprops=dict(color="gray"),
             capprops=dict(color="gray"),
-            flierprops=dict(
-                marker="o", markersize=3,
-                markerfacecolor="gray", markeredgecolor="gray", alpha=0.5
-            ),
         )
 
         anom_col = col + "_anomaly"
@@ -156,7 +168,7 @@ def draw_boxplots(view, data: pd.DataFrame):
 
         ax.set_title(col, fontsize=9)
         ax.set_xticks([1])
-        ax.set_xticklabels([""])  # подпись сенсора уже в заголовке
+        ax.set_xticklabels([""])
         ax.grid(True, alpha=0.3, axis="y")
         if has_anom:
             ax.legend(fontsize=7, loc="upper right")
