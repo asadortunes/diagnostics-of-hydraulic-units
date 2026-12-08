@@ -26,7 +26,6 @@ from utils.preprocessing import load_data, preprocessing
 from methods.quantiles.detector import detect_anomalies as detect_quantiles
 from methods.range.detector import detect_anomalies as detect_range
 from methods.Z_score.detector import detect_anomalies as detect_z
-from methods.isolation_forest.detector import detect_anomalies as detect_isolation_forest
 
 from LLM.AnalysisWorker import AnalysisWorker
 
@@ -61,20 +60,17 @@ class MainWindow(QMainWindow):
         self.btn_quant = QPushButton("Метод квантилей")
         self.btn_range = QPushButton("Метод диапазонов")
         self.btn_zScore = QPushButton("Метод z-score")
-        self.btn_if = QPushButton("Метод Isolation Forest")
         self.freeSpace = QLabel("\t")
         self.btn_save = QPushButton("Выгрузить в файл")
 
         self.btn_quant.clicked.connect(lambda: self.load_data_for_method("Метод квантилей"))
         self.btn_range.clicked.connect(lambda: self.load_data_for_method("Метод диапазонов"))
         self.btn_zScore.clicked.connect(lambda: self._load_data_for_zscore())
-        self.btn_if.clicked.connect(lambda: self.load_data_for_method("Метод Isolation Forest"))
         self.btn_save.clicked.connect(self.save_file)
 
         top.addWidget(self.btn_quant)
         top.addWidget(self.btn_range)
         top.addWidget(self.btn_zScore)
-        top.addWidget(self.btn_if)
         top.addWidget(self.freeSpace)
         top.addWidget(self.btn_save)
         top.addStretch()
@@ -194,7 +190,6 @@ class MainWindow(QMainWindow):
                 f"Не удалось загрузить чистый файл:\n{e}"
             )
             return
-        print("AA89")
 
         self.run_method("z-score", {}, data_clear=self.data_clear)
 
@@ -227,9 +222,6 @@ class MainWindow(QMainWindow):
                     )
                     return
                 results = detect_z(data, data_clear)
-                draw_plots(self, results)
-            elif method_name == "Метод Isolation Forest":
-                results = detect_isolation_forest(data)
                 draw_plots(self, results)
             else:
                 return
