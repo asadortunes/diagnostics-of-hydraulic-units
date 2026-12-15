@@ -1,6 +1,5 @@
 pandas
 numpy
 ollama
-plotly
 matplotlib
 pyqt6
