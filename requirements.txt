@@ -1,5 +1,6 @@
 pandas
 numpy
-scikit-learn
+ollama
+plotly
 matplotlib
 pyqt6
