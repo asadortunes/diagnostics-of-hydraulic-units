@@ -29,15 +29,15 @@ class ParametersDialog(QDialog):
 
         self.pressure = self._add_row(grid, 1, "Давление масла:",
                                       "0", "10",   "бар")
-        self.temp     = self._add_row(grid, 2, "Температура подшипника:",
+        self.temp = self._add_row(grid, 2, "Температура подшипника:",
                                       "0", "100",  "°C")
-        self.vib      = self._add_row(grid, 3, "Вибрация оборудования:",
+        self.vib = self._add_row(grid, 3, "Вибрация оборудования:",
                                       "0", "10",   "мм/с")
-        self.rpm      = self._add_row(grid, 4, "Частота вращения ротора:",
+        self.rpm = self._add_row(grid, 4, "Частота вращения ротора:",
                                       "0", "5000", "об/мин")
-        self.power    = self._add_row(grid, 5, "Активная мощность:",
+        self.power = self._add_row(grid, 5, "Активная мощность:",
                                       "0", "300",  "МВт")
-        self.flow     = self._add_row(grid, 6, "Расход воды:",
+        self.flow = self._add_row(grid, 6, "Расход воды:",
                                       "0", "2000", "м³/ч")
 
         layout.addLayout(grid)
